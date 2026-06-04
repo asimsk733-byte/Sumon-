@@ -5103,164 +5103,13 @@ fun InteractiveRoadmap(
             }
 
             // Layer interactive nodes on top (using standard box offset layout)
-            // Node 1: Nalhati Station
-            Box(
-                modifier = Modifier
-                    .offset(x = x1 - 20.dp, y = y1 - 20.dp)
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(Color.White)
-                    .border(2.5.dp, Color(0xFF4285F4), CircleShape)
-                    .clickable {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onSelectDirection("🚂 নলহাটি জংশন স্টেশন থেকে আসবো?")
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text("🚂", fontSize = 18.sp)
-            }
-            Text(
-                text = "নলহাটি জংশন\n(Station)",
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF1E293B),
-                lineHeight = 13.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.offset(x = x1 - 36.dp, y = y1 + 24.dp)
-            )
-
-            // Node 2: Bus Stand
-            Box(
-                modifier = Modifier
-                    .offset(x = x2 - 20.dp, y = y2 - 20.dp)
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(Color.White)
-                    .border(2.5.dp, Color(0xFF64748B), CircleShape)
-                    .clickable {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onSelectDirection("🚌 নলহাটি বাসস্ট্যান্ড থেকে সহজ রাস্তা?")
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text("🚌", fontSize = 18.sp)
-            }
-            Text(
-                text = "বাসস্ট্যান্ড (Bus)",
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF1E293B),
-                modifier = Modifier.offset(x = x2 - 40.dp, y = y2 - 21.dp)
-            )
-
-            // Node 3: Koytha Boro Masjid
-            Box(
-                modifier = Modifier
-                    .offset(x = x3 - 20.dp, y = y3 - 20.dp)
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(Color.White)
-                    .border(2.5.dp, Color(0xFF10B981), CircleShape)
-                    .clickable {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onSelectDirection("🕌 বড় মসজিদ পাড়া বা মেয়াপাড়া থেকে কোন দিকে?")
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text("🕌", fontSize = 18.sp)
-            }
-            Text(
-                text = "কয়থা বড় মসজিদ\n(Landmark)",
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF1E293B),
-                lineHeight = 13.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.offset(x = x3 - 42.dp, y = y3 + 24.dp)
-            )
-
-            // Node 4: SUMON SALON (glowing crown star node)
-            Box(
-                modifier = Modifier
-                    .offset(x = x4 - 22.dp, y = y4 - 22.dp)
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFFFFF9DB))
-                    .border(3.dp, BentoPrimary, CircleShape)
-                    .clickable {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onSelectDirection("📍 সেলুনের একদম সঠিক ঠিকানা কী?")
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text("💇‍♂️", fontSize = 21.sp)
-            }
-            Text(
-                text = "সুমন সেলুন ★\n(DESTINATION)",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Black,
-                color = BentoPrimary,
-                lineHeight = 14.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.offset(x = x4 - 45.dp, y = y4 - 32.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(14.dp))
-        Text(
-            text = "💡 নোডগুলোতে টাচ করুন সাথে সাথে ওই জায়গা থেকে আসার সম্পূর্ণ রুট গাইড চ্যাটে চলে আসবে!",
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Medium,
-            color = Color(0xFF475569),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-        val context = LocalContext.current
-        Button(
-            onClick = {
-                val intentUri = "https://www.google.com/maps/dir/?api=1&destination=24.1724,87.8288"
-                val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(intentUri))
-                mapIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                try {
-                    context.startActivity(mapIntent)
-                } catch (e: Exception) {
-                    Toast.makeText(context, "Google Maps launch failed!", Toast.LENGTH_SHORT).show()
-                }
-            },
-            colors = ButtonDefaults.buttonColors(containerColor = BentoPrimary),
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 2.dp)
-                .height(48.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Navigation,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "গুগল ম্যাপে জিপিএস রুট ট্র্যাক করুন 🗺️",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
-            }
-        }
-    }
-}
-
-@Composable
+            // Node 1: Nalhati St@Composable
 fun SalonChatBotAssistant(
     viewModel: SalonViewModel,
     modifier: Modifier = Modifier
 ) {
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
 
@@ -5272,6 +5121,47 @@ fun SalonChatBotAssistant(
     var showCallSimulator by remember { mutableStateOf(false) }
     var isCallConnected by remember { mutableStateOf(false) }
     var callMessageIndex by remember { mutableStateOf(0) }
+    var showCallSelectionDialog by remember { mutableStateOf(false) }
+
+    // Initialize Local TextToSpeech (TTS) Engine
+    var tts by remember { mutableStateOf<android.speech.tts.TextToSpeech?>(null) }
+    DisposableEffect(context) {
+        val speech = android.speech.tts.TextToSpeech(context) { status ->
+            if (status == android.speech.tts.TextToSpeech.SUCCESS) {
+                // Try Bengali (bn-BD) for native speech, fallback to English (US)
+                val result = speech.setLanguage(java.util.Locale("bn", "BD"))
+                if (result == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || result == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) {
+                    speech.setLanguage(java.util.Locale.US)
+                }
+            }
+        }
+        tts = speech
+        onDispose {
+            speech.stop()
+            speech.shutdown()
+        }
+    }
+
+    val speakText = { text: String ->
+        val cleanText = text
+            .replace("**", "")
+            .replace("📍", "")
+            .replace("🚂", "")
+            .replace("🕌", "")
+            .replace("📞", "")
+            .replace("✂️", "")
+            .replace("🗺️", "")
+            .replace("😊", "")
+            .replace("📢", "")
+            .replace("🗣️", "")
+            .replace("🔔", "")
+            .replace("📵", "")
+            .replace("★", "")
+            .replace("•", "")
+            .replace("৳", "টাকা")
+            .replace("/-", " টাকা")
+        tts?.speak(cleanText, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, null)
+    }
 
     // Collect persisted messages and call logs from Room Database
     val dbMessages by viewModel.chatBotMessagesStream.collectAsStateWithLifecycle()
@@ -5300,9 +5190,76 @@ fun SalonChatBotAssistant(
             val response = getBotResponse(query)
             viewModel.sendChatBotMessage(sender = "bot", text = response)
             
+            // Automatically speak bot's reply
+            speakText(response)
+            
             delay(150)
             scrollState.animateScrollTo(scrollState.maxValue)
         }
+    }
+
+    // Call Selection Modal (Real call vs local simulation)
+    if (showCallSelectionDialog) {
+        AlertDialog(
+            onDismissRequest = { showCallSelectionDialog = false },
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.PhoneInTalk,
+                    contentDescription = null,
+                    tint = BentoPrimary,
+                    modifier = Modifier.size(36.dp)
+                )
+            },
+            title = {
+                Text(
+                    text = "কল টাইপ নির্বাচন করুন",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = BentoTextDark,
+                    textAlign = TextAlign.Center
+                )
+            },
+            text = {
+                Text(
+                    text = "আপনি কি সরাসরি সুমন ভাইয়ের আসল মোবাইলে (+91 89679 06509) কল করতে চান, নাকি এআই ভয়েস কল গাইড শুনতে চান?",
+                    fontSize = 12.5.sp,
+                    textAlign = TextAlign.Center,
+                    color = BentoMutedText
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showCallSelectionDialog = false
+                        try {
+                            val callIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:+918967906509"))
+                            context.startActivity(callIntent)
+                        } catch (e: Exception) {
+                            Toast.makeText(context, "ফোন ডায়াল করা সম্ভব হয়নি", Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = BentoPrimary),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("সরাসরি কল (Real Call)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                OutlinedButton(
+                    onClick = {
+                        showCallSelectionDialog = false
+                        showCallSimulator = true
+                        isCallConnected = false
+                        callMessageIndex = 0
+                    },
+                    border = BorderStroke(1.2.dp, BentoPrimary),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = BentoPrimary),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("ভয়েস গাইড টেস্ট (Simulator)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        )
     }
 
     Card(
@@ -5495,7 +5452,7 @@ fun SalonChatBotAssistant(
                                             1 -> "🗣️ \"স্বাগতম! আমি সুমন সেলুন অটো-টেলিফোন ভয়েস সাহায্যকারীতে আপনাকে স্বাগত জানাচ্ছি।\""
                                             2 -> "🗣️ \"আমাদের সেলুনটি বীরভূম জেলার নলহাটি পৌরসভার কয়থা বড় মসজিদ পাড়া (Boro Mosjid Para, Koytha) মোড়েই অবস্থিত।\""
                                             3 -> "🗣️ \"স্টেশন বা বাসস্ট্যান্ড থেকে বের হয়ে যেকোনো টোটো চেপে বলুন কয়থা বড় মসজিদ পাড়া যাব। ২ মিনিটে নামিয়ে দেবে!\""
-                                            4 -> "🗣️ \"চ্যাটবক্সে একটি স্পেশাল ডিরেকশন জিপিএস ম্যাপ রুট ও মূল্য তালিকা পাঠিয়ে দিয়েছি। আপনার দিনটি শুভ হোক!\""
+                                            4 -> "🗣️ \"চ্যাটবক্সে একটি স্পেশাল ডিরেকশন জিপিএস ম্যাপ রুট ও মূল্য তালিকা পাঠিয়ে দিয়েছি। আপনার দিনটি শুভ হোক।\""
                                             else -> "📵 কল সম্পন্ন হয়েছে। চ্যাট স্ক্রিনে ম্যাপ চেক করুন।"
                                         },
                                         color = if (callMessageIndex > 0) Color(0xFF34D399) else Color.White,
@@ -5531,6 +5488,7 @@ fun SalonChatBotAssistant(
                                             showCallSimulator = false
                                             isCallConnected = false
                                             callMessageIndex = 0
+                                            tts?.stop()
                                         },
                                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444)),
                                         shape = RoundedCornerShape(12.dp)
@@ -5546,6 +5504,7 @@ fun SalonChatBotAssistant(
                                                 isCallConnected = true
                                                 callMessageIndex = 1
                                                 viewModel.addCallLog(callerName = "You", status = "Connected")
+                                                speakText("স্বাগতম! আমি সুমন সেলুন অটো-টেলিফোন ভয়েস সাহায্যকারীতে আপনাকে স্বাগত জানাচ্ছি।")
                                             },
                                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
                                             shape = RoundedCornerShape(12.dp)
@@ -5559,6 +5518,15 @@ fun SalonChatBotAssistant(
                                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                                 if (callMessageIndex < 4) {
                                                     callMessageIndex++
+                                                    val cleanDialogue = when (callMessageIndex) {
+                                                        2 -> "আমাদের সেলুনটি বীরভূম জেলার নলহাটি পৌরসভার কয়থা বড় মসজিদ পাড়া মোড়েই অবস্থিত।"
+                                                        3 -> "স্টেশন বা বাসস্ট্যান্ড থেকে বের হয়ে যেকোনো টোটো চেপে বলুন কয়থা বড় মসজিদ পাড়া যাব। ২ মিনিটে নামিয়ে দেবে!"
+                                                        4 -> "চ্যাটবক্সে একটি স্পেশাল ডিরেকশন জিপিএস ম্যাপ রুট ও মূল্য তালিকা পাঠিয়ে দিয়েছি। আপনার দিনটি শুভ হোক।"
+                                                        else -> ""
+                                                    }
+                                                    if (cleanDialogue.isNotBlank()) {
+                                                        speakText(cleanDialogue)
+                                                    }
                                                 } else {
                                                     viewModel.sendChatBotMessage(
                                                         sender = "bot",
@@ -5597,7 +5565,7 @@ fun SalonChatBotAssistant(
                                 .border(1.5.dp, Color(0xFF34D399), RoundedCornerShape(16.dp))
                                 .clickable {
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    showCallSimulator = true
+                                    showCallSelectionDialog = true
                                 }
                                 .padding(12.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -5627,7 +5595,7 @@ fun SalonChatBotAssistant(
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "অটো-কল রিসিভ করে বড় মসজিদ পাড়ার রাস্তা সহজে শিখুন!",
+                                        text = "সরাসরি ফোন দিন বা এআই ভয়েস ম্যাপ গাইড শুনুন!",
                                         color = Color.White.copy(alpha = 0.8f),
                                         fontSize = 11.sp
                                     )
@@ -5641,16 +5609,16 @@ fun SalonChatBotAssistant(
                                     .padding(horizontal = 8.dp, vertical = 5.dp)
                             ) {
                                 Text(
-                                    text = "কল টেস্ট ☎️",
+                                    text = "কল করুন ☎️",
                                     color = Color.Black,
-                                    fontSize = 11.5.sp,
+                                    fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold
                                 )
                             }
                         }
                     }
 
-                    // Chat Timeline Box
+                    // Chat Timeline Box with Dynamic Speak/TTS Options
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -5708,6 +5676,39 @@ fun SalonChatBotAssistant(
                                                 lineHeight = 18.sp,
                                                 fontWeight = if (isUser) FontWeight.Medium else FontWeight.Normal
                                             )
+                                            if (!isUser) {
+                                                Spacer(modifier = Modifier.height(6.dp))
+                                                Row(
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    horizontalArrangement = Arrangement.End,
+                                                    verticalAlignment = Alignment.CenterVertically
+                                                ) {
+                                                    IconButton(
+                                                        onClick = {
+                                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                            speakText(msg.text)
+                                                        },
+                                                        modifier = Modifier.size(24.dp)
+                                                    ) {
+                                                        Icon(
+                                                            imageVector = Icons.Default.VolumeUp,
+                                                            contentDescription = "Speak text",
+                                                            tint = BentoPrimary,
+                                                            modifier = Modifier.size(15.dp)
+                                                        )
+                                                    }
+                                                    Text(
+                                                        text = "শুনুন 🗣️ (Voice)",
+                                                        fontSize = 10.sp,
+                                                        color = BentoPrimary,
+                                                        fontWeight = FontWeight.Bold,
+                                                        modifier = Modifier.clickable {
+                                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                            speakText(msg.text)
+                                                        }
+                                                    )
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -5840,6 +5841,238 @@ fun SalonChatBotAssistant(
                             "🚂 নলহাটি স্টেশন" to "🚂 নলহাটি জংশন স্টেশন থেকে কীভাবে আসবো?",
                             "🚌 বাসস্ট্যান্ড" to "🚌 নলহাটি বাসস্ট্যান্ড থেকে সহজ রাস্তা?",
                             "🕌 বড় মসজিদ ও কয়থা" to "🕌 বড় মসজিদ পাড়া বা মেয়াপাড়া থেকে কোন দিকে?",
+                            "📞 সুমনের নাম্বার" to "📞 সুমন ভাইয়ের সাথে কীভাবে যোগাযোগ করবো?",
+                            "✂️ সার্ভিস তালিকা" to "✂️ কোন কোন সার্ভিসের দাম কত?"
+                        )
+
+                        // Clear chat database helper chip
+                        OutlinedButton(
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                viewModel.clearChatBotHistory()
+                            },
+                            shape = RoundedCornerShape(16.dp),
+                            border = BorderStroke(1.2.dp, Color(0xFFEF4444).copy(alpha = 0.4f)),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = Color.White,
+                                contentColor = Color(0xFFEF4444)
+                            ),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                            modifier = Modifier.height(36.dp)
+                        ) {
+                            Text(
+                                text = "🧹 হিস্ট্রি মুছুন",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+
+                        chips.forEach { (label, query) ->
+                            OutlinedButton(
+                                onClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    if (label == "📞 সুমনের নাম্বার") {
+                                        showCallSelectionDialog = true
+                                    } else {
+                                        handleSelection(query)
+                                    }
+                                },
+                                shape = RoundedCornerShape(16.dp),
+                                border = BorderStroke(1.2.dp, BentoPrimary.copy(alpha = 0.4f)),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    containerColor = Color.White,
+                                    contentColor = BentoPrimary
+                                ),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                modifier = Modifier.height(36.dp)
+                            ) {
+                                Text(
+                                    text = label,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+
+                    // Autocomplete Predictive Chips while typing
+                    val allSearchSuggestions = remember {
+                        listOf(
+                            "সঠিক ঠিকানা" to "📍 সেলুনের একদম সঠিক ঠিকানা কী?",
+                            "নলহাটি স্টেশন থেকে কীভাবে আসবো?" to "🚂 নলহাটি জংশন স্টেশন থেকে কীভাবে আসবো?",
+                            "নলহাটি বাসস্ট্যান্ড থেকে সহজ রাস্তা?" to "🚌 নলহাটি বাসস্ট্যান্ড থেকে সহজ রাস্তা?",
+                            "বড় মসজিদ পাড়া বা মেয়াপাড়া থেকে কোন দিকে?" to "🕌 বড় মসজিদ পাড়া বা মেয়াপাড়া থেকে কোন দিকে?",
+                            "সুমনের মোবাইল নাম্বার ও যোগাযোগ?" to "📞 সুমন ভাইয়ের সাথে কীভাবে যোগাযোগ করবো?",
+                            "সার্ভিস তালিকা ও মূল্য তালিকা কত?" to "✂️ কোন কোন সার্ভিসের দাম কত?"
+                        )
+                    }
+
+                    if (typedText.isNotBlank()) {
+                        val filteredSuggestions = remember(typedText) {
+                            allSearchSuggestions.filter { (label, query) ->
+                                label.lowercase().contains(typedText.lowercase()) ||
+                                query.lowercase().contains(typedText.lowercase()) ||
+                                typedText.lowercase().contains(label.lowercase())
+                            }
+                        }
+                        
+                        if (filteredSuggestions.isNotEmpty()) {
+                            Card(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .border(1.dp, BentoPrimary.copy(alpha = 0.3f), RoundedCornerShape(12.dp)),
+                                colors = CardDefaults.cardColors(containerColor = Color(0xFFF0FDFA)),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Column(modifier = Modifier.padding(10.dp)) {
+                                    Text(
+                                        text = "অনুরূপ প্রশ্নাবলি (One-tap Smart Search Matches):",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = BentoPrimary,
+                                        modifier = Modifier.padding(bottom = 6.dp)
+                                    )
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        filteredSuggestions.forEach { (label, query) ->
+                                            Row(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .clickable {
+                                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        typedText = ""
+                                                        handleSelection(query)
+                                                    }
+                                                    .background(Color.White)
+                                                    .border(0.5.dp, Color(0xFFE2E8F0), RoundedCornerShape(8.dp))
+                                                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text(
+                                                    text = label,
+                                                    fontSize = 12.sp,
+                                                    fontWeight = FontWeight.Medium,
+                                                    color = BentoTextDark
+                                                )
+                                                Text(
+                                                    text = "ট্যাপ করুন ➔",
+                                                    fontSize = 10.sp,
+                                                    color = BentoPrimary,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Direct Search Bar Entry with virtual keyboard tracking
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedTextField(
+                            value = typedText,
+                            onValueChange = { typedText = it },
+                            placeholder = { Text("কয়থা বড় মসজিদ থেকে রাস্তা কী?...", fontSize = 13.sp, color = BentoMutedText.copy(alpha = 0.6f)) },
+                            singleLine = true,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(54.dp),
+                            shape = RoundedCornerShape(16.dp),
+                            textStyle = androidx.compose.ui.text.TextStyle(fontSize = 13.5.sp),
+                            keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+                            keyboardActions = androidx.compose.ui.text.KeyboardActions(
+                                onSearch = {
+                                    if (typedText.isNotBlank()) {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        val query = typedText.trim()
+                                        typedText = ""
+                                        handleSelection(query)
+                                    }
+                                }
+                            ),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = BentoPrimary,
+                                unfocusedBorderColor = Color(0xFFCFD8DC),
+                                focusedContainerColor = Color(0xFFFAFBFB),
+                                unfocusedContainerColor = Color(0xFFFAFBFB)
+                            )
+                        )
+
+                        IconButton(
+                            onClick = {
+                                if (typedText.isNotBlank()) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    val query = typedText.trim()
+                                    typedText = ""
+                                    handleSelection(query)
+                                }
+                            },
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .background(BentoPrimary),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Send,
+                                contentDescription = "Send Message",
+                                tint = Color.White,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fun getBotResponse(input: String): String {
+    val text = input.lowercase()
+    return when {
+        text.contains("station") || text.contains("স্টেশন") || text.contains("train") || text.contains("rail") -> {
+            "🚂 **নলহাটি জংশন স্টেশন (Nalhati Jn) থেকে সহজ গাইড:**\n\n" +
+            "১. নলহাটি জংশন স্টেশন থেকে বের হয়ে বাম দিকের অটো বা টোটো (Toto) স্ট্যান্ডে যান।\n" +
+            "২. চালককে বলুন **কয়থা রোড, বড় মসজিদ পাড়া (Boro Mosjid Para, Koytha)** যাবেন। প্রতিটি টোটোর ভাড়া মাত্র ১০-১৫ টাকা লাগবে।\n" +
+            "৩. স্টেশন থেকে রোডম্যাপ পথটি হলো ১.৫ কিমি (সময় লাগবে মাত্র ৪-৫ মিনিট)।\n\n" +
+            "📍 দোকানটি কয়থা বড় মসজিদ পাড়া মোড়ের ঠিক মেইন রোডের উপর অবস্থিত!"
+        }
+        text.contains("bus") || text.contains("বাস") || text.contains("stand") || text.contains("স্ট্যান্ড") -> {
+            "🚌 **নলহাটি বাসস্ট্যান্ড থেকে সোজা গাইড:**\n\n" +
+            "নলহাটি বাসস্ট্যান্ড থেকে আপনি সোজা মেইন রোড তথা কয়থা রোডের দিকে হেঁটে আসলে মাত্র ৭-৮ মিনিট সময় লাগবে। আর যদি টোটো (Toto) নেন, তবে মাত্র ৩ মিনিটে পৌঁছে যাবেন। আমাদের সুমন সেলুনটি কয়থা বড় মসজিদ ও মেয়াপাড়া মোড়ের একদম সংযোগস্থলে বড় রাস্তার পাশেই অবস্থিত!"
+        }
+        text.contains("masjid") || text.contains("mosjid") || text.contains("মসজিদ") || text.contains("meyapara") || text.contains("meya") || text.contains("মেয়া") || text.contains("para") || text.contains("পাড়া") || text.contains("koytha") || text.contains("কয়থা") || text.contains("shop") || text.contains("dokan") || text.contains("দোকান") || text.contains("যাব") || text.contains("jabo") || text.contains("location") || text.contains("কোথায়") || text.contains("ঠিকানা") || text.contains("map") || text.contains("roadmap") || text.contains("ম্যাপ") || text.contains("রাস্তা") || text.contains("road") || text.contains("direction") || text.contains("kivabe") || text.contains("how") || text.contains("go") -> {
+            "🕌 **কয়থা বড় মসজিদ পাড়া ও মেয়াপাড়া মোড় ল্যান্ডমার্ক ও ঠিকানা:**\n\n" +
+            "📍 **সঠিক ঠিকানা:** কয়থা বড় মসজিদ পাড়া মোড়, মেয়াপাড়া রোড সংলগ্ন, নলহাটি, বীরভূম, পশ্চিমবঙ্গ (Nalhati, Birbhum, West Bengal, Pin: 731220).\n\n" +
+            "লাল সুসজ্জিত বিলবোর্ড করা 'সুমন সেলুন' টি ঠিক কয়থা বড় মসজিদ পাড়া রোডেই অবস্থিত! মেয়াপাড়া মোড় বা সুপ্রসিদ্ধ বড় মসজিদ এর কাছে এসে যদি জিলানী রোডের মুখে তাকান, তবেই আমাদের চকচকে সেলুনটি আপনার নজরে পড়বে। এটি অসাধারণ ও অত্যন্ত জনবহুল ল্যান্ডমার্ক। যেকোনো স্থানীয় বাসিন্দাকে জিজ্ঞেস করলেই সুমনের সেলুন দেখিয়ে দেবে।\n\n" +
+            "নিচের ম্যাপে ক্লিক করে যেকোনো সময় রুট গাইড চ্যাট করতে পারেন!"
+        }
+        text.contains("contact") || text.contains("phone") || text.contains("মোবাইল") || text.contains("নাম্বার") || text.contains("যোগাযোগ") || text.contains("sumon") || text.contains("সুমন") || text.contains("call") || text.contains("কল") -> {
+            "📞 **সুমন ভাইয়ের সরাসরি যোগাযোগ নাম্বার:**\n\n" +
+            "হোয়াটসঅ্যাপ বা ডিরেক্ট কল করে আপনার সিরিয়াল বুক করুন বা সঠিক রাস্তা জেনে নিন:\n" +
+            "📱 **ফোন নাম্বার:** +91 89679 06509\n" +
+            "★ অথবা আপনি আমাদের ইন-অ্যাপ **'অটোমেটিক ভয়েস কল সহকারী'** চালু করে সরাসরি লাইভ ভয়েস নির্দেশনা শুনতে পারেন!"
+        }
+        text.contains("price") || text.contains("service") || text.contains("টাকা") || text.contains("দাম") || text.contains("rate") || text.contains("৳") || text.contains("haircut") || text.contains("facial") || text.contains("মূল্য") -> {
+            "✂️ **সুমন সেলুন আকর্ষণীয় মূল্য তালিকা:**\n\n" +
+            "• সাধারণ চুল কাটা (Simple Haircut) - ৫০/- টাকা\n" +
+            "• স্টাইলিশ চুল কাটা (Stylish Haircut) - ৭০/- টাকা\n" +
+            "• দাড়ি ছাঁটা ও ডিজাইন (Beard Trim) - ৩০/- টাকা\n" +
+            "• ফেস ওয়াশ ও গোল্ডেন ফেসিয়াল - ৫০/- টাকা\n" +
+            "• রাজকীয় হেয়ার কালার ও স্পা - ৮০/- টাকা\n" +
+            "★ বিশেষ অফার: চুল কাটা + দাড়ি ডিজাইন কম্বো প্যাক মাত্র ৮০ টাকা!"
+        }
+        else -> {
+            "😊 **নলহাটি সুমন সেলুনে স্বাগতম!**\n\n" +
+            "আমরা বীরভূমের নলহাটি পৌরসভার কয়থা বড় মসজিদ পাড়াতে (মেয়াপাড়া মোড় সংলগ্ন) অবস্থিত। এটি অত্যন্ত পরিচিত ল্যান্ডমার্ক। আপনি স্টেশন বা বাসস্ট্যান্ড থেকে টোটোযোগে অতি সহজেই জিলানী মোড় সংলগ্ন মসজিদ রোডে প্রবেশ করলেই আমাদের আকর্ষণীয় সেলুনটি দেখতে পাবেন। কোনো সহায়তা লাগলে আমাদের সাথে যোগাযোগ করুন।"
+        }
+    }
+}�� দিকে?",
                             "📞 সুমনের নাম্বার" to "📞 সুমন ভাইয়ের সাথে কীভাবে যোগাযোগ করবো?",
                             "✂️ সার্ভিস তালিকা" to "✂️ কোন কোন সার্ভিসের দাম কত?"
                         )
