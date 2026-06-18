@@ -278,8 +278,12 @@ fun LoginRegisterView(viewModel: SalonViewModel) {
     var phone by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
     var isSignUp by remember { mutableStateOf(false) }
+    var authMethod by remember { mutableStateOf("firebase") } // Default to 'firebase' to highlight the requested Firebase Auth feature
     var showGooglePicker by remember { mutableStateOf(false) }
+    var showFirebaseConfigDialog by remember { mutableStateOf(false) }
     
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -377,21 +381,224 @@ fun LoginRegisterView(viewModel: SalonViewModel) {
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text(
-                    text = if (isSignUp) "Chorkhorir Account / Register" else "Log In Profile",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = BentoPrimary
-                )
+                // Sliding pills to toggle between Firebase Auth and Sandbox PIN mode
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFFF1F3F3), RoundedCornerShape(14.dp))
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    val isFirebaseSelected = authMethod == "firebase"
+                    
+                    // Firebase Auth Option
+                    Button(
+                        onClick = { authMethod = "firebase" },
+                        modifier = Modifier.weight(1.5f),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (isFirebaseSelected) BentoPrimary else Color.Transparent,
+                            contentColor = if (isFirebaseSelected) Color.White else BentoTextDark
+                        ),
+                        elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp),
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = PaddingValues(vertical = 10.dp)
+                    ) {
+                        Icon(Icons.Default.Cloud, contentDescription = null, modifier = Modifier.size(15.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Firebase Auth", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
 
-                if (isSignUp) {
+                    // Sandbox Local PIN Option
+                    Button(
+                        onClick = { authMethod = "local" },
+                        modifier = Modifier.weight(1.3f),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (!isFirebaseSelected) BentoPrimary else Color.Transparent,
+                            contentColor = if (!isFirebaseSelected) Color.White else BentoTextDark
+                        ),
+                        elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp),
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = PaddingValues(vertical = 10.dp)
+                    ) {
+                        Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(15.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("PIN Sandbox", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+
+                // Title Banner indicating current mode
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = if (isSignUp) "নতুন অ্যাকাউন্ট খুলুন (Sign Up)" else "অ্যাকাউন্টে প্রবেশ করুন (Log In)",
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = BentoPrimary
+                    )
+                    
+                    if (authMethod == "firebase") {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color(0xFFFFE082))
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        ) {
+                            Text("SECURE SERVER", color = Color(0xFFE65100), fontSize = 8.sp, fontWeight = FontWeight.Bold)
+                        }
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color(0xFFE0F2F1))
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        ) {
+                            Text("OFFLINE TEST", color = Color(0xFF00796B), fontSize = 8.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+
+                // Interactive Over-the-air custom Firebase Settings trigger strip
+                if (authMethod == "firebase") {
+                    val usesCustomKey = viewModel.firebaseAuthService.isUsingCustomKey()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (usesCustomKey) Color(0xFFE8F5E9) else Color(0xFFE0F2F1))
+                            .clickable { showFirebaseConfigDialog = true }
+                            .padding(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = "Firebase Keys",
+                            tint = if (usesCustomKey) Color(0xFF2E7D32) else Color(0xFF00796B),
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = if (usesCustomKey) "📡 Custom Firebase Console Connected" else "📡 Using Sandbox Firebase Network",
+                                color = if (usesCustomKey) Color(0xFF1B5E20) else Color(0xFF004D40),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "ট্যাপ করে আপনার API Key বা Project কনফিগার করুন (Tap to configure)",
+                                color = Color(0xFF555555),
+                                fontSize = 9.sp
+                            )
+                        }
+                    }
+                }
+
+                // --- DYNAMIC SWITCHABLE INPUT FIELDS ---
+                if (authMethod == "firebase") {
+                    // Firebase Authenticator Form (Email & Password based)
+                    if (isSignUp) {
+                        OutlinedTextField(
+                            value = name,
+                            onValueChange = { name = it },
+                            label = { Text("আপনার নাম (Full Name)") },
+                            leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = BentoPrimary) },
+                            modifier = Modifier.fillMaxWidth().testTag("name_input"),
+                            singleLine = true,
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = BentoPrimary,
+                                unfocusedBorderColor = Color(0xFFE1E3E3)
+                            )
+                        )
+
+                        OutlinedTextField(
+                            value = phone,
+                            onValueChange = { if (it.length <= 11) phone = it },
+                            label = { Text("হোয়াটসঅ্যাপ নাম্বার (WhatsApp Phone)") },
+                            placeholder = { Text("e.g. 017xxxxxxxx") },
+                            leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null, tint = BentoPrimary) },
+                            modifier = Modifier.fillMaxWidth().testTag("phone_input"),
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = BentoPrimary,
+                                unfocusedBorderColor = Color(0xFFE1E3E3)
+                            )
+                        )
+                    }
+
                     OutlinedTextField(
-                        value = name,
-                        onValueChange = { name = it },
-                        label = { Text("Apnar Naam (Full Name)") },
-                        leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = BentoPrimary) },
-                        modifier = Modifier.fillMaxWidth().testTag("name_input"),
+                        value = email,
+                        onValueChange = { email = it },
+                        label = { Text("ইমেইল এড্রেস (Firebase Email Address)") },
+                        placeholder = { Text("e.g. name@gmail.com") },
+                        leadingIcon = { Icon(Icons.Default.Email, contentDescription = null, tint = BentoPrimary) },
+                        modifier = Modifier.fillMaxWidth().testTag("email_input"),
                         singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = BentoPrimary,
+                            unfocusedBorderColor = Color(0xFFE1E3E3)
+                        )
+                    )
+
+                    OutlinedTextField(
+                        value = password,
+                        onValueChange = { password = it },
+                        label = { Text("পাসওয়ার্ড (Firebase Password)") },
+                        visualTransformation = PasswordVisualTransformation(),
+                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = BentoPrimary) },
+                        modifier = Modifier.fillMaxWidth().testTag("password_input"),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = BentoPrimary,
+                            unfocusedBorderColor = Color(0xFFE1E3E3)
+                        )
+                    )
+
+                } else {
+                    // Sandbox Local PIN Form
+                    if (isSignUp) {
+                        OutlinedTextField(
+                            value = name,
+                            onValueChange = { name = it },
+                            label = { Text("Apnar Naam (Full Name)") },
+                            leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = BentoPrimary) },
+                            modifier = Modifier.fillMaxWidth().testTag("name_input"),
+                            singleLine = true,
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = BentoPrimary,
+                                unfocusedBorderColor = Color(0xFFE1E3E3)
+                            )
+                        )
+                    }
+
+                    OutlinedTextField(
+                        value = phone,
+                        onValueChange = { if (it.length <= 11) phone = it },
+                        label = { Text("WhatsApp / Mobile Number") },
+                        placeholder = { Text("e.g. 017xxxxxxxx") },
+                        leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null, tint = BentoPrimary) },
+                        modifier = Modifier.fillMaxWidth().testTag("phone_input"),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = BentoPrimary,
+                            unfocusedBorderColor = Color(0xFFE1E3E3)
+                        )
+                    )
+
+                    OutlinedTextField(
+                        value = pin,
+                        onValueChange = { if (it.length <= 6) pin = it },
+                        label = { Text("Security PIN Code") },
+                        visualTransformation = PasswordVisualTransformation(),
+                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = BentoPrimary) },
+                        modifier = Modifier.fillMaxWidth().testTag("pin_input"),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = BentoPrimary,
                             unfocusedBorderColor = Color(0xFFE1E3E3)
@@ -399,40 +606,23 @@ fun LoginRegisterView(viewModel: SalonViewModel) {
                     )
                 }
 
-                OutlinedTextField(
-                    value = phone,
-                    onValueChange = { if (it.length <= 11) phone = it },
-                    label = { Text("WhatsApp / Mobile Number") },
-                    placeholder = { Text("e.g. 017xxxxxxxx") },
-                    leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null, tint = BentoPrimary) },
-                    modifier = Modifier.fillMaxWidth().testTag("phone_input"),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = BentoPrimary,
-                        unfocusedBorderColor = Color(0xFFE1E3E3)
-                    )
-                )
-
-                OutlinedTextField(
-                    value = pin,
-                    onValueChange = { if (it.length <= 6) pin = it },
-                    label = { Text("Security PIN Code") },
-                    visualTransformation = PasswordVisualTransformation(),
-                    leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = BentoPrimary) },
-                    modifier = Modifier.fillMaxWidth().testTag("pin_input"),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = BentoPrimary,
-                        unfocusedBorderColor = Color(0xFFE1E3E3)
-                    )
-                )
-
+                // Main Submit Action Button
                 Button(
                     onClick = {
-                        viewModel.loginOrSignUp(phone, name, pin, isSignUp) { success, msg ->
-                            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                        if (authMethod == "firebase") {
+                            viewModel.loginOrSignUpWithFirebase(
+                                email = email.trim(),
+                                password = password,
+                                fullName = name,
+                                phoneNumber = phone,
+                                isSignUp = isSignUp
+                            ) { success, msg ->
+                                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                            }
+                        } else {
+                            viewModel.loginOrSignUp(phone, name, pin, isSignUp) { success, msg ->
+                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                            }
                         }
                     },
                     modifier = Modifier
@@ -446,7 +636,7 @@ fun LoginRegisterView(viewModel: SalonViewModel) {
                         CircularProgressIndicator(modifier = Modifier.size(24.dp), color = Color.White)
                     } else {
                         Text(
-                            text = if (isSignUp) "Account Khulun (Register)" else "Salon a Probesh (Enter)",
+                            text = if (isSignUp) "একাউন্ট খুলুন (Register)" else "সেলুনে প্রবেশ (Log In)",
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp
                         )
@@ -570,6 +760,103 @@ fun LoginRegisterView(viewModel: SalonViewModel) {
             )
         }
 
+        // Custom Over-the-Air Firebase API Key configuration dialog
+        if (showFirebaseConfigDialog) {
+            val currentSavedKey = viewModel.firebaseAuthService.getFirebaseApiKey()
+            var apiKeyInput by remember { mutableStateOf(currentSavedKey) }
+            
+            AlertDialog(
+                onDismissRequest = { showFirebaseConfigDialog = false },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = null,
+                        tint = BentoPrimary,
+                        modifier = Modifier.size(36.dp)
+                    )
+                },
+                title = {
+                    Text(
+                        text = "Customize Firebase Backend",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Black,
+                        color = BentoTextDark,
+                        textAlign = TextAlign.Center
+                    )
+                },
+                text = {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = "Configure your own Firebase Authentication project directly over-the-air! If left blank, it automatically uses our running cloud sandbox.",
+                            fontSize = 11.sp,
+                            color = BentoMutedText,
+                            lineHeight = 15.sp
+                        )
+                        
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(Color(0xFFFFF3E0), RoundedCornerShape(8.dp))
+                                .padding(8.dp)
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("💡 Quick Step-by-Step Instructions:", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
+                                Text("• 1. Open Firebase Console (firebase.google.com)", fontSize = 9.sp, color = Color(0xFFE65100))
+                                Text("• 2. Click Settings Icon ⚙️ -> Project Settings -> General", fontSize = 9.sp, color = Color(0xFFE65100))
+                                Text("• 3. Copy Web API Key and paste it below!", fontSize = 9.sp, color = Color(0xFFE65100))
+                            }
+                        }
+
+                        OutlinedTextField(
+                            value = apiKeyInput,
+                            onValueChange = { apiKeyInput = it },
+                            label = { Text("Firebase Web API Key") },
+                            placeholder = { Text("AIzaSy...") },
+                            modifier = Modifier.fillMaxWidth().testTag("firebase_api_key_input"),
+                            singleLine = true,
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = BentoPrimary,
+                                unfocusedBorderColor = Color(0xFFE1E3E3)
+                            )
+                        )
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            val trimmed = apiKeyInput.trim()
+                            if (trimmed.isNotBlank() && !trimmed.contains("DemoSandboxKey")) {
+                                viewModel.firebaseAuthService.saveFirebaseApiKey(trimmed)
+                                Toast.makeText(context, "Firebase Key Saved successfully!", Toast.LENGTH_SHORT).show()
+                            } else {
+                                viewModel.firebaseAuthService.clearFirebaseApiKey()
+                                Toast.makeText(context, "Reset to Cloud Sandbox Default Key", Toast.LENGTH_SHORT).show()
+                            }
+                            showFirebaseConfigDialog = false
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = BentoPrimary)
+                    ) {
+                        Text("Save & Connect", fontWeight = FontWeight.Bold)
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            viewModel.firebaseAuthService.clearFirebaseApiKey()
+                            apiKeyInput = ""
+                            Toast.makeText(context, "Reset to defaults", Toast.LENGTH_SHORT).show()
+                            showFirebaseConfigDialog = false
+                        }
+                    ) {
+                        Text("Reset Default", color = Color.Gray)
+                    }
+                }
+            )
+        }
+
         Spacer(modifier = Modifier.height(20.dp))
 
         // Demo login credentials bento tile (With instant one-tap automatic login buttons)
@@ -652,7 +939,7 @@ fun LoginRegisterView(viewModel: SalonViewModel) {
                             Icon(Icons.Default.Person, contentDescription = null, tint = BentoPrimary, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Asim (Test Client/Customer)",
+                                text = "Demo Guest / Client (Customer)",
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = BentoPrimary
@@ -3898,11 +4185,11 @@ fun AppDownloadAdCard() {
                                     1.0f to "Validating APK checksum digests..."
                                 )
                                 for (step in steps) {
-                                    kotlinx.coroutines.delay(1000)
+                                    kotlinx.coroutines.delay(200)
                                     downloadProgress = step.first
                                     downloadStatusText = step.second
                                 }
-                                kotlinx.coroutines.delay(800)
+                                kotlinx.coroutines.delay(150)
                                 isDownloading = false
                                 downloadCompleted = true
                                 Toast.makeText(context, "Promo Ad: Sumon Salun Pro APK Download Complete! 📥", Toast.LENGTH_SHORT).show()
@@ -4742,10 +5029,73 @@ fun GoogleAccountPickerDialog(
                     Column(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        // Prime pre-seeded Gmail account: asimsk733@gmail.com
+                        // Admin pre-seeded Gmail account: sumonsalon.admin@gmail.com
                         Surface(
                             onClick = {
-                                onSelectAccount("asimsk733@gmail.com", "Asim Kumar")
+                                onSelectAccount("sumonsalon.admin@gmail.com", "Sumon Salon Admin")
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                            color = Color(0xFFFFF3CD), // Yellowish warm tint for Admin notice
+                            border = BorderStroke(1.dp, Color(0xFFFFEBAA)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .padding(12.dp)
+                                    .fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(0xFFFFE082)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "A",
+                                        color = Color(0xFFE65100),
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 16.sp
+                                    )
+                                }
+                                
+                                Spacer(modifier = Modifier.width(12.dp))
+                                
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "Sumon Salon Admin (Owner)",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color(0xFF3C4043)
+                                    )
+                                    Text(
+                                        text = "sumonsalon.admin@gmail.com",
+                                        fontSize = 11.sp,
+                                        color = Color(0xFF5F6368)
+                                    )
+                                }
+                                
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(Color(0xFFFFF3CD))
+                                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                                ) {
+                                    Text(
+                                        text = "ADMIN",
+                                        color = Color(0xFFE65100),
+                                        fontSize = 8.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+
+                        // Prime pre-seeded Gmail account: sumonsalon.official@gmail.com
+                        Surface(
+                            onClick = {
+                                onSelectAccount("sumonsalon.official@gmail.com", "Sumon Salon Guest")
                             },
                             shape = RoundedCornerShape(12.dp),
                             color = Color(0xFFF8F9FA),
@@ -4766,7 +5116,7 @@ fun GoogleAccountPickerDialog(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        text = "A",
+                                        text = "S",
                                         color = Color(0xFF1967D2),
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp
@@ -4777,13 +5127,13 @@ fun GoogleAccountPickerDialog(
                                 
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Asim Kumar",
+                                        text = "Sumon Salon Guest",
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = Color(0xFF3C4043)
                                     )
                                     Text(
-                                        text = "asimsk733@gmail.com",
+                                        text = "sumonsalon.official@gmail.com",
                                         fontSize = 11.sp,
                                         color = Color(0xFF5F6368)
                                     )

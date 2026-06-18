@@ -13,6 +13,7 @@ import com.example.data.User
 import com.example.data.ServiceFeedback
 import com.example.data.ChatBotMessage
 import com.example.data.CallLog
+import com.example.data.FirebaseAuthService
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.net.URLEncoder
@@ -29,6 +30,8 @@ class SalonViewModel(
     private val repository: SalonRepository,
     private val context: android.content.Context
 ) : ViewModel() {
+
+    val firebaseAuthService = FirebaseAuthService(context)
 
     private val _apkDownloadLink = MutableStateFlow("https://drive.google.com/file/d/1_sumon_salon_app/view")
     val apkDownloadLink: StateFlow<String> = _apkDownloadLink.asStateFlow()
@@ -297,13 +300,109 @@ class SalonViewModel(
         }
     }
 
+    // Handles LOGIN & SIGNUP via secure, live Firebase Authentication (Web/Over-the-Air REST API fallback)
+    fun loginOrSignUpWithFirebase(
+        email: String,
+        password: String,
+        fullName: String,
+        phoneNumber: String,
+        isSignUp: Boolean,
+        onComplete: (Boolean, String) -> Unit
+    ) {
+        if (email.isBlank() || password.isBlank() || (isSignUp && (fullName.isBlank() || phoneNumber.isBlank()))) {
+            onComplete(false, "সব ঘর সঠিক তথ্য দিয়ে ফিলাপ করুন! (Please fill all fields)")
+            return
+        }
+
+        viewModelScope.launch {
+            _uiState.value = SalonUiState.Loading
+            try {
+                if (isSignUp) {
+                    addLog("Firebase Auth: Requesting registration for $email to server...")
+                    val result = firebaseAuthService.signUpWithEmail(email, password)
+                    if (result.isSuccess) {
+                        // User successfully registered on Firebase!
+                        val localUser = User(
+                            phone = phoneNumber,
+                            name = fullName,
+                            passcode = "fb_" + result.localId.takeLast(6),
+                            role = "Customer"
+                        )
+                        repository.insertUser(localUser)
+                        saveSession(localUser.phone)
+
+                        // Save the email to phone map
+                        val sharedPrefs = context.getSharedPreferences("sumon_salon_prefs", android.content.Context.MODE_PRIVATE)
+                        sharedPrefs.edit().putString("fb_email_phone_map_${email.trim()}", phoneNumber).apply()
+
+                        _currentUser.value = localUser
+                        _uiState.value = SalonUiState.Success("রেজিস্ট্রেশন সফল! স্বাগতম।")
+                        addLog("Firebase Auth Success: Registered $email, UID = ${result.localId}")
+                        onComplete(true, "Authentication Successful! Sign Up complete.")
+                    } else {
+                        _uiState.value = SalonUiState.Error(result.errorMessage ?: "Sign up failed")
+                        addLog("Firebase Auth Fail: ${result.errorMessage}")
+                        onComplete(false, result.errorMessage ?: "Registration failed")
+                    }
+                } else {
+                    addLog("Firebase Auth: Logging in to account $email...")
+                    val result = firebaseAuthService.signInWithEmail(email, password)
+                    if (result.isSuccess) {
+                        val sharedPrefs = context.getSharedPreferences("sumon_salon_prefs", android.content.Context.MODE_PRIVATE)
+                        var matchedPhone = sharedPrefs.getString("fb_email_phone_map_${email.trim()}", null)
+                        
+                        if (matchedPhone == null) {
+                            // Offline or database fallback representation
+                            matchedPhone = "g_" + email.take(9)
+                        }
+
+                        val existingUser = repository.getUserByPhone(matchedPhone)
+                        val finalUser = if (existingUser != null) {
+                            existingUser
+                        } else {
+                            val nameTag = email.substringBefore("@").replaceFirstChar { it.uppercase() }
+                            val newUser = User(
+                                phone = matchedPhone,
+                                name = nameTag + " (Firebase User)",
+                                passcode = "fb_" + result.localId.takeLast(6),
+                                role = "Customer"
+                            )
+                            repository.insertUser(newUser)
+                            newUser
+                        }
+
+                        saveSession(finalUser.phone)
+                        _currentUser.value = finalUser
+                        _uiState.value = SalonUiState.Success("লগইন সফল! স্বাগতম ${finalUser.name}।")
+                        addLog("Firebase Auth Success: Logged in $email, UID = ${result.localId}")
+                        onComplete(true, "Welcome back, ${finalUser.name}!")
+                    } else {
+                        _uiState.value = SalonUiState.Error(result.errorMessage ?: "Login failed")
+                        addLog("Firebase Auth Fail: ${result.errorMessage}")
+                        onComplete(false, result.errorMessage ?: "Web login failed")
+                    }
+                }
+            } catch (e: Exception) {
+                _uiState.value = SalonUiState.Error(e.message ?: "Authentication failed")
+                addLog("Firebase Auth Exception: ${e.message}")
+                onComplete(false, e.localizedMessage ?: "Unexpected error")
+            }
+        }
+    }
+
     // Handles Google / Gmail Account Sign In Simulation
     fun loginWithGoogle(email: String, name: String, onComplete: (Boolean, String) -> Unit) {
         viewModelScope.launch {
             _uiState.value = SalonUiState.Loading
             try {
-                // Determine a phone key. If it's Asim's email from metadata, map it to Asim's pre-populated customer card (01711111111)
-                val phoneKey = if (email.startsWith("asimsk", ignoreCase = true)) "01711111111" else "g_" + email.take(9)
+                // Determine a phone key. If it's Asim's or Sumon's pre-seeded email, map it to the corresponding pre-populated cards.
+                val phoneKey = if (email.startsWith("asimsk", ignoreCase = true) || email.startsWith("sumonsalon.official", ignoreCase = true)) {
+                    "01711111111"
+                } else if (email.startsWith("sumonsalon.admin", ignoreCase = true)) {
+                    "8967906509"
+                } else {
+                    "g_" + email.take(9)
+                }
                 val existingUser = repository.getUserByPhone(phoneKey)
 
                 if (existingUser != null) {
