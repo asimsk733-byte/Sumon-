@@ -63,6 +63,7 @@ fun SalonApp(viewModel: SalonViewModel) {
     
     val context = LocalContext.current
     var showExitAppDialog by remember { mutableStateOf(false) }
+    var showHtmlPortal by remember { mutableStateOf(false) }
 
     if (currentUser != null) {
         androidx.activity.compose.BackHandler {
@@ -218,14 +219,34 @@ fun SalonApp(viewModel: SalonViewModel) {
                             )
                         }
                         
-                        if (currentUser != null) {
-                            Text(
-                                text = "Active: ${currentUser?.name}",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = BentoPrimary,
-                                modifier = Modifier.testTag("current_user_label")
-                            )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            if (currentUser != null) {
+                                Text(
+                                    text = "Active: ${currentUser?.name}",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = BentoPrimary,
+                                    modifier = Modifier.testTag("current_user_label")
+                                )
+                            }
+                            
+                            IconButton(
+                                onClick = { showHtmlPortal = true },
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clip(CircleShape)
+                                    .background(BentoPrimary.copy(alpha = 0.1f))
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Language,
+                                    contentDescription = "Open Web Portal",
+                                    tint = BentoPrimary,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
                         }
                     }
                 }
@@ -245,7 +266,7 @@ fun SalonApp(viewModel: SalonViewModel) {
                 label = "ScreenTransition"
             ) { user ->
                 if (user == null) {
-                    LoginRegisterView(viewModel = viewModel)
+                    LoginRegisterView(viewModel = viewModel, onOpenHtmlPortal = { showHtmlPortal = true })
                 } else if (user.role == "Barber") {
                     BarberAdminDashboard(
                         currentUser = user,
@@ -268,13 +289,17 @@ fun SalonApp(viewModel: SalonViewModel) {
         }
     }
     }
+
+    if (showHtmlPortal) {
+        HtmlPortalDialog(onDismiss = { showHtmlPortal = false })
+    }
 }
 
 // ----------------------------------------------------
 // 1. LOGIN & AUTORISIKSION SCREEN (AUTHORIZATION)
 // ----------------------------------------------------
 @Composable
-fun LoginRegisterView(viewModel: SalonViewModel) {
+fun LoginRegisterView(viewModel: SalonViewModel, onOpenHtmlPortal: () -> Unit) {
     var phone by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
@@ -364,7 +389,62 @@ fun LoginRegisterView(viewModel: SalonViewModel) {
             modifier = Modifier.padding(top = 2.dp)
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Beautiful Live Portal clickable banner card
+        Card(
+            onClick = { onOpenHtmlPortal() },
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.2.dp, BentoPrimary.copy(alpha = 0.4f), RoundedCornerShape(20.dp)),
+            colors = CardDefaults.cardColors(containerColor = BentoContainerTeal),
+            shape = RoundedCornerShape(20.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(BentoPrimary.copy(alpha = 0.15f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Language,
+                        contentDescription = null,
+                        tint = BentoPrimary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Sumon Salon Live Portal 🌐",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = BentoPrimary
+                    )
+                    Text(
+                        text = "পোর্টাল দেখতে এখানে ক্লিক করুন (Tap to open)",
+                        fontSize = 10.sp,
+                        color = BentoTextDark
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Default.ArrowForward,
+                    contentDescription = null,
+                    tint = BentoPrimary,
+                    modifier = Modifier.size(14.dp)
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         // Form Card (Styled as White Crisp Bento grid block)
         Card(
@@ -5531,6 +5611,85 @@ fun InteractiveRoadmap(
             Text("🚌 বাসস্ট্যান্ড", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = BentoMutedText)
             Text("🕌 বড় মসজিদ", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = BentoMutedText)
             Text("✂️ সুমন সেলুন", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFF5722))
+        }
+    }
+}
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HtmlPortalDialog(onDismiss: () -> Unit) {
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onDismiss,
+        properties = androidx.compose.ui.window.DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnBackPress = true,
+            dismissOnClickOutside = false
+        )
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = Color.White
+        ) {
+            Scaffold(
+                topBar = {
+                    TopAppBar(
+                        title = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.Language,
+                                    contentDescription = null,
+                                    tint = BentoPrimary,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Column {
+                                    Text(
+                                        text = "Sumon Salon Digital Portal", 
+                                        fontSize = 15.sp, 
+                                        fontWeight = FontWeight.Black, 
+                                        color = BentoTextDark
+                                    )
+                                    Text(
+                                        text = "অফিসিয়াল ওয়েব পোর্টাল ও গাইড পোর্টাল", 
+                                        fontSize = 10.sp, 
+                                        color = BentoMutedText
+                                    )
+                                }
+                            }
+                        },
+                        navigationIcon = {
+                            IconButton(onClick = onDismiss) {
+                                Icon(
+                                    imageVector = Icons.Default.Close, 
+                                    contentDescription = "Close Portal", 
+                                    tint = BentoTextDark
+                                )
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFFF7FAFC)),
+                        modifier = Modifier.statusBarsPadding()
+                    )
+                },
+                containerColor = Color.White
+            ) { innerPadding ->
+                androidx.compose.ui.viewinterop.AndroidView(
+                    factory = { context ->
+                        android.webkit.WebView(context).apply {
+                            webViewClient = android.webkit.WebViewClient()
+                            settings.javaScriptEnabled = true
+                            settings.domStorageEnabled = true
+                            settings.useWideViewPort = true
+                            settings.loadWithOverviewMode = true
+                            settings.allowFileAccess = true
+                            loadUrl("file:///android_asset/index.html")
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                )
+            }
         }
     }
 }
