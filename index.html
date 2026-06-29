@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumon Salon - Premium Booking & Android App Hub</title>
+    <!-- Tailwind CSS with CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Space Grotesk', 'Noto Sans Bengali', sans-serif;
+        }
+        .text-bengali {
+            font-family: 'Noto Sans Bengali', sans-serif;
+        }
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Background Glow Effects -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 left-10 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Header Section -->
+    <header class="border-b border-slate-800/80 backdrop-blur-md sticky top-0 z-50 bg-slate-950/80">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-scissors text-slate-950 text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl tracking-tight text-white">Sumon Salon</h1>
+                    <p class="text-[9px] text-amber-500 tracking-widest uppercase font-semibold">Premium Grooming</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="#features" class="hidden md:inline-block text-sm text-slate-400 hover:text-white transition-colors">Features</a>
+                <a href="#install" class="hidden md:inline-block text-sm text-slate-400 hover:text-white transition-colors">Install Guide</a>
+                <a href="https://drive.google.com/file/d/1_sumon_salon_app/view" target="_blank" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2 rounded-xl text-sm font-bold flex items-center space-x-2 transition-all shadow-md hover:shadow-amber-500/20">
+                    <i class="fa-brands fa-android"></i>
+                    <span>Download APK</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-6 pt-16 pb-20 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Grid: Headline & App Badge Promo -->
+            <div class="lg:col-span-7 space-y-8">
+                <div class="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs text-amber-300 font-medium">All India Digital Salon Launch v1.0</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                    Professional Grooming <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500">
+                        At Your Fingertips
+                    </span>
+                </h1>
+                
+                <p class="text-slate-400 text-lg leading-relaxed text-bengali">
+                    সুমন সেলুন অফিসিয়াল অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করুন! সিকিউর ফায়ারবেস লগইন, রিয়েল-টাইম হোয়াটসঅ্যাপ শিডিউলিং কনফার্মেশন এবং ইন্টেলিজেন্ট এআই চ্যাট অ্যাসিস্ট্যান্ট নিয়ে ভারতে প্রিমিয়াম সেলুন বুকিংয়ের সেরা অভিজ্ঞতা উপভোগ করুন।
+                </p>
+
+                <!-- Action CTA Block -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                    <a href="https://drive.google.com/file/d/1_sumon_salon_app/view" target="_blank" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-center px-8 py-4 rounded-2xl font-bold flex items-center justify-center space-x-3 transition-transform hover:-translate-y-0.5 shadow-lg shadow-amber-500/10">
+                        <i class="fa-brands fa-android text-xl"></i>
+                        <div class="text-left">
+                            <p class="text-[9px] uppercase tracking-wider font-semibold opacity-80">Download for Android</p>
+                            <p class="text-base font-bold">SumonSalon.apk</p>
+                        </div>
+                    </a>
+                    
+                    <a href="#install" class="border border-slate-700/80 hover:border-slate-600 bg-slate-900/40 backdrop-blur hover:bg-slate-900/60 transition-all text-slate-200 text-center px-6 py-4 rounded-2xl font-bold flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>How to Install & Configure</span>
+                    </a>
+                </div>
+
+                <!-- Live Quick Stats -->
+                <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-900">
+                    <div>
+                        <p class="text-2xl font-bold text-white">4.9 ★</p>
+                        <p class="text-xs text-slate-500">Average Rating</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-white">100%</p>
+                        <p class="text-xs text-slate-500">Secure Firebase Auth</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-white">Instant</p>
+                        <p class="text-xs text-slate-500">WhatsApp Sync</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Grid: High-Fidelity App Card Visualizer -->
+            <div class="lg:col-span-5 relative flex justify-center">
+                <!-- Floating Ambient Circle decoration -->
+                <div class="absolute inset-0 bg-amber-500/5 rounded-full filter blur-3xl animate-pulse"></div>
+                
+                <!-- Simulated App Mockup Card -->
+                <div class="w-full max-w-[340px] bg-slate-900 border border-slate-800 rounded-[40px] p-4 shadow-2xl relative overflow-hidden ring-4 ring-slate-950">
+                    <!-- Speaker / Notches -->
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 bg-slate-950 w-32 h-6 rounded-b-2xl z-10 flex items-center justify-center">
+                        <div class="w-12 h-1 bg-slate-800 rounded-full"></div>
+                    </div>
+                    
+                    <!-- App Inner Canvas Simulated Screen -->
+                    <div class="bg-slate-950 rounded-[28px] overflow-hidden border border-slate-800 px-4 py-8 space-y-6">
+                        
+                        <!-- Top Bar Mock -->
+                        <div class="flex justify-between items-center text-[10px] text-slate-500 pt-2 selection:bg-transparent">
+                            <span>SumonSalon App</span>
+                            <div class="flex items-center space-x-1">
+                                <i class="fa-solid fa-signal text-[8px]"></i>
+                                <i class="fa-solid fa-wifi text-[8px]"></i>
+                                <i class="fa-solid fa-battery-three-quarters text-[8px]"></i>
+                            </div>
+                        </div>
+
+                        <!-- Header Mock Card -->
+                        <div class="bg-gradient-to-tr from-slate-900 to-slate-950 border border-slate-800/60 rounded-2xl p-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-scissors text-amber-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">Hello, Guest User</h4>
+                                    <p class="text-[9px] text-emerald-400 flex items-center">
+                                        <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full mr-1 animate-pulse"></span>
+                                        Firebase Server Connected
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mock Selector / Dynamic Features list -->
+                        <div class="space-y-3">
+                            <p class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Premium Capabilities</p>
+                            
+                            <!-- Card item -->
+                            <div class="flex items-center justify-between bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/40">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-7 h-7 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                                        <i class="fa-solid fa-shield-halved text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-white">Firebase Auth</p>
+                                        <p class="text-[8px] text-slate-400">Secure server OTP/Password signup</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+                            </div>
+
+                            <!-- Card item 2 -->
+                            <div class="flex items-center justify-between bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/40">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-7 h-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                                        <i class="fa-brands fa-whatsapp text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-white">WhatsApp Scheduler</p>
+                                        <p class="text-[8px] text-slate-400">Direct booking share & confirm</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+                            </div>
+
+                            <!-- Card item 3 -->
+                            <div class="flex items-center justify-between bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/40">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-7 h-7 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
+                                        <i class="fa-solid fa-robot text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-white">AI Chatbot Assistant</p>
+                                        <p class="text-[8px] text-slate-400">Immediate replies & smart tips</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Promotional Badge in mockup -->
+                        <div class="bg-amber-500/10 border border-amber-500/20 text-accent rounded-xl p-3 text-center">
+                            <p class="text-[10px] text-amber-300 font-bold">100% Free Open-Source Portal</p>
+                            <p class="text-[8px] text-slate-400">Deployable instantly anywhere in India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Capabilities Showcase Section -->
+    <section id="features" class="border-t border-slate-900 bg-slate-950/40 py-20 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+                <p class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 text-xs tracking-widest uppercase font-bold">APP CAPABILITIES</p>
+                <h2 class="text-3xl font-extrabold text-white sm:text-4xl">What Makes Sumon Salon Incredible?</h2>
+                <p class="text-slate-400 text-sm">
+                    Designed with gorgeous, tactile Material 3 Bento components for fluid transitions and unmatched responsiveness.
+                </p>
+            </div>
+
+            <!-- Bento Feature Layout Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Bento Block 1: Firebase Auth -->
+                <div class="bento-card bg-slate-900/60 border border-slate-800/80 p-8 rounded-3xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-6">
+                        <i class="fa-solid fa-cloud text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Secure Firebase Auth</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed text-bengali">
+                        লাইভ ওভার-দ্য-এয়ার ফায়ারবেস অথেনটিকেশন। কাস্টমার ও এডমিনদের জন্য সিকিউর সাইন-আপ ও পাসওয়ার্ড লগইন সুবিধা।
+                    </p>
+                    <span class="absolute bottom-4 right-6 text-slate-800 text-4xl font-extrabold font-mono pointer-events-none">01</span>
+                </div>
+
+                <!-- Bento Block 2: WhatsApp Integration -->
+                <div class="bento-card bg-slate-900/60 border border-slate-800/80 p-8 rounded-3xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">WhatsApp Confirmation</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed text-bengali">
+                        কোনো বাড়তি ঝামেলা ছাড়াই বুকিং করা মাত্রই কাস্টমারের হোয়াটসঅ্যাপে ওয়ান-ট্যাপ ইনস্ট্যান্ট বুকিং সামারি পাঠানোর কোঅর্ডিনেশন।
+                    </p>
+                    <span class="absolute bottom-4 right-6 text-slate-800 text-4xl font-extrabold font-mono pointer-events-none">02</span>
+                </div>
+
+                <!-- Bento Block 3: AI Assistant -->
+                <div class="bento-card bg-slate-900/60 border border-slate-800/80 p-8 rounded-3xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-6">
+                        <i class="fa-solid fa-robot text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">AI Chatbot Desk</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed text-bengali">
+                        ইন্টেলিজেন্ট এআই এসিস্ট্যান্ট। সেলুনের সার্ভিস, শিডিউল, এবং হেয়ারকেয়ার নিয়ে কাস্টমারদের সব প্রশ্নের ইনস্ট্যান্ট রেসপন্স।
+                    </p>
+                    <span class="absolute bottom-4 right-6 text-slate-800 text-4xl font-extrabold font-mono pointer-events-none">03</span>
+                </div>
+
+                <!-- Bento Block 4: Offline SQLite Room -->
+                <div class="bento-card bg-slate-900/60 border border-slate-800/80 p-8 rounded-3xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6">
+                        <i class="fa-solid fa-database text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Offline SQLite SQLite Room</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed text-bengali">
+                        ইন্টারনেট ছাড়াও বুকিং ট্র্যাকিং! লোকাল SQLite এবং Jetpack Room ডাটাবেস ইন্টিগ্রেশনের মাধ্যমে নিরাপদ অফলাইন এক্সেস।
+                    </p>
+                    <span class="absolute bottom-4 right-6 text-slate-800 text-4xl font-extrabold font-mono pointer-events-none">04</span>
+                </div>
+
+                <!-- Bento Block 5: Adaptive M3 Screen -->
+                <div class="bento-card bg-slate-900/60 border border-slate-800/80 p-8 rounded-3xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-6">
+                        <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Edge-to-Edge Fluidity</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed text-bengali">
+                        মডার্ন এজ-টু-এজ অ্যান্ড্রয়েড ইউজার ইন্টারফেস। কাস্টম ভাইব্রেন্ট থিম কালার যা চোখের জন্য আরামদায়ক এবং আকর্ষণীয়।
+                    </p>
+                    <span class="absolute bottom-4 right-6 text-slate-800 text-4xl font-extrabold font-mono pointer-events-none">05</span>
+                </div>
+
+                <!-- Bento Block 6: Indian Multilingual Support -->
+                <div class="bento-card bg-slate-900/60 border border-slate-800/80 p-8 rounded-3xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 mb-6">
+                        <i class="fa-solid fa-language text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Bilingual Localization</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed text-bengali">
+                        সহজে বোঝার জন্য বাংলা ও ইংরেজি ভাষার যৌথ ব্যবহার। যেকোনো কাস্টমারের জন্য সমান সহজ ও আনন্দদায়ক বুকিং সিস্টেম।
+                    </p>
+                    <span class="absolute bottom-4 right-6 text-slate-800 text-4xl font-extrabold font-mono pointer-events-none">06</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation & Setup Guide Section -->
+    <section id="install" class="py-20 max-w-5xl mx-auto px-6 relative">
+        <div class="bg-gradient-to-tr from-slate-900/80 to-slate-900/30 border border-slate-800/80 rounded-[40px] p-8 md:p-12 shadow-xl">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-center mb-10 text-bengali">
+                কিভাবে অ্যান্ড্রয়েড অ্যাপ ডাউনলোড ও ইনস্টল করবেন?
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="space-y-4">
+                    <div class="w-10 h-10 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center">1</div>
+                    <h4 class="font-bold text-white">APK ডাউনলোড করুন</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed text-bengali">
+                        উপরে দেওয়া 'Download APK' বাটনে ক্লিক করে আমাদের সিকিউর গুগল ড্রাইভ স্টোরেজ থেকে অ্যাপের ইন্সটলার ফাইলটি ফোনে সংরক্ষণ করুন।
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="space-y-4">
+                    <div class="w-10 h-10 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center">2</div>
+                    <h4 class="font-bold text-white">Unknown Sources অন করুন</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed text-bengali">
+                        ইনস্টল করার সময় সিকিউরিটি প্রম্পট আসলে ফোনের Settings-এ গিয়ে "Allow installation from Unknown Sources" অপশনটি সচল করে ইনস্টল সম্পন্ন করুন।
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="space-y-4">
+                    <div class="w-10 h-10 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center">3</div>
+                    <h4 class="font-bold text-white">Firebase-এ যুক্ত হোন</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed text-bengali">
+                        অ্যাপে প্রবেশ করে আপনার ইমেইল ও পাসওয়ার্ড দিয়ে ওয়ান-ট্যাপ রেজিস্ট্রেশন করুন এবং আপনার পছন্দের সময়ে সুমন সেলুনে সিট বুকিং নিশ্চিত করুন!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Over-the-air Firebase Console Info banner -->
+            <div class="mt-12 bg-slate-950/60 border border-slate-800/80 rounded-2xl p-6">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-bold text-white flex items-center text-sm">
+                            <i class="fa-solid fa-bolt text-amber-500 mr-2"></i>
+                            Want to configure your own custom Firebase API Key?
+                        </h4>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Our app lets you set up your own Firebase Backend dynamically from the login Settings screen over-the-air! No recompilation needed.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center">
+                    <i class="fa-solid fa-scissors text-slate-950 text-sm"></i>
+                </div>
+                <span class="font-bold text-white text-md">Sumon Salon Portal</span>
+            </div>
+            
+            <p class="text-xs text-slate-500 text-center md:text-right">
+                &copy; 2026 Sumon Salon. Built to be lightweight, secure, and offline capable for customers everywhere.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
